@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FitDiet Pro</title>
-  <!-- Direct jsPDF (Never Blank PDF!) -->
+  <title>Personalized Client Nutrition Plan</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -27,7 +26,7 @@
       background: linear-gradient(145deg, #181b21, #121418);
       border-radius: 14px; margin-bottom: 16px;
     }
-    .header h1 { color: var(--gold); font-size: 24px; letter-spacing: 1px; font-weight: 800; }
+    .header h1 { color: var(--gold); font-size: 20px; letter-spacing: 0.5px; font-weight: 800; }
     .header p { color: var(--muted); font-size: 12px; margin-top: 4px; }
 
     .card {
@@ -75,42 +74,41 @@
       background: #ffffff;
       color: #1e293b;
       border-radius: 10px;
-      padding: 20px;
+      padding: 0;
       border: 2px solid #0f2537;
+      overflow: hidden;
     }
-    .pdf-header-bar {
+    .pdf-top-banner {
+      background: linear-gradient(135deg, #0f2537, #1a3a52);
+      color: #ffffff;
+      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid #d4af37;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      border-bottom: 4px solid #d4af37;
     }
-    .brand-block { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 42px; height: 42px; background: #0f2537; color: #d4af37;
-      font-weight: 800; font-size: 15px; display: flex; align-items: center;
-      justify-content: center; border-radius: 8px; border: 2px solid #d4af37;
-    }
-    .brand-text h2 { font-size: 18px; font-weight: 800; color: #0f2537; }
-    .brand-text p { font-size: 10px; color: #64748b; font-weight: 600; }
-    .client-meta-box { text-align: right; font-size: 11px; color: #334155; line-height: 1.4; }
-    .client-meta-box b { color: #0f2537; }
+    .brand-text h2 { font-size: 17px; font-weight: 800; color: #d4af37; letter-spacing: 0.4px; }
+    .brand-text p { font-size: 10.5px; color: #cbd5e1; margin-top: 3px; }
+    .client-meta-box { text-align: right; font-size: 11px; color: #f8fafc; line-height: 1.45; }
+    .client-meta-box b { color: #d4af37; }
+
+    .pdf-inner { padding: 18px; }
 
     .plan-title-strip {
-      background: #0f2537; color: #ffffff; text-align: center;
-      padding: 7px; border-radius: 6px; font-size: 12.5px; font-weight: 700;
-      letter-spacing: 0.6px; margin-bottom: 12px; text-transform: uppercase;
+      background: #f1f5f9; color: #0f2537; text-align: center;
+      padding: 8px; border-radius: 6px; font-size: 12.5px; font-weight: 800;
+      letter-spacing: 0.8px; margin-bottom: 12px; text-transform: uppercase;
+      border: 1px solid #cbd5e1;
     }
 
     .macro-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 12px; }
     .macro-table th {
-      background: #e2e8f0; color: #0f2537; padding: 6px;
-      border: 1px solid #cbd5e1; font-weight: 700; font-size: 10.5px;
+      background: #0f2537; color: #d4af37; padding: 7px;
+      border: 1px solid #0f2537; font-weight: 700; font-size: 10px; letter-spacing: 0.4px;
     }
     .macro-table td {
-      background: #f8fafc; color: #0f2537; padding: 7px;
-      border: 1px solid #cbd5e1; text-align: center; font-weight: 800; font-size: 13px;
+      background: #f8fafc; color: #0f2537; padding: 8px;
+      border: 1px solid #cbd5e1; text-align: center; font-weight: 800; font-size: 14px;
     }
 
     .meal-section {
@@ -122,7 +120,7 @@
     .meal-title-txt { font-size: 12.5px; font-weight: 800; color: #0f2537; }
     .meal-time-badge {
       font-size: 10.5px; font-weight: 700; color: #92400e;
-      background: #fef3c7; padding: 2px 7px; border-radius: 4px;
+      background: #fef3c7; padding: 2px 8px; border-radius: 4px;
     }
     .meal-food-txt { font-size: 12px; color: #1e293b; line-height: 1.45; margin-bottom: 4px; }
     .meal-salad-txt { font-size: 11px; color: #15803d; font-weight: 600; margin-bottom: 5px; }
@@ -133,8 +131,15 @@
     }
     .meal-macro-bar b { color: #0f2537; }
 
+    .supp-box {
+      margin-top: 10px; padding: 10px 12px; background: #fffbeb;
+      border: 1px solid #fde68a; border-left: 4px solid #d4af37;
+      border-radius: 6px; font-size: 11px; color: #1e293b; line-height: 1.5;
+    }
+    .supp-box b { color: #0f2537; }
+
     .pdf-footer-notes {
-      margin-top: 12px; padding: 10px 12px; background: #f8fafc;
+      margin-top: 10px; padding: 10px 12px; background: #f8fafc;
       border: 1px solid #cbd5e1; border-radius: 6px; font-size: 10.5px; color: #334155; line-height: 1.5;
     }
   </style>
@@ -143,8 +148,8 @@
 
 <div class="container">
   <div class="header">
-    <h1>FITDIET PRO</h1>
-    <p>Custom Nutrition & Diet Plan Generator</p>
+    <h1>Personalized Client Nutrition Plan</h1>
+    <p>Custom Diet & Nutrition Plan Generator</p>
   </div>
 
   <div class="card">
@@ -211,51 +216,54 @@
     <div class="food-group-title">Salad / Fibre (Lunch & Dinner)</div>
     <div class="chip-wrap" id="salad-chips"></div>
 
+    <div class="food-group-title">Supplements (Optional — Select if Taking)</div>
+    <div class="chip-wrap" id="supp-chips"></div>
+
     <button class="btn btn-primary" onclick="generateDiet()">Generate Pro Diet Plan</button>
   </div>
 
   <div id="plan-output">
     <div class="pdf-box" id="pdf-content">
-      <div class="pdf-header-bar">
-        <div class="brand-block">
-          <div class="brand-logo">FP</div>
-          <div class="brand-text">
-            <h2>FITDIET PRO</h2>
-            <p>Personalized Client Nutrition Plan</p>
-          </div>
+      <div class="pdf-top-banner">
+        <div class="brand-text">
+          <h2>Personalized Client Nutrition Plan</h2>
+          <p>Custom Macro-Balanced Meal Schedule</p>
         </div>
         <div class="client-meta-box" id="pdf-client-meta"></div>
       </div>
 
-      <div class="plan-title-strip" id="pdf-plan-title">FAT LOSS DIET PLAN</div>
+      <div class="pdf-inner">
+        <div class="plan-title-strip" id="pdf-plan-title">FAT LOSS DIET PLAN</div>
 
-      <table class="macro-table">
-        <thead>
-          <tr>
-            <th>Calories (kcal)</th>
-            <th>Protein (g)</th>
-            <th>Carbs (g)</th>
-            <th>Fats (g)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td id="tot-kcal">0</td>
-            <td id="tot-p">0g</td>
-            <td id="tot-c">0g</td>
-            <td id="tot-f">0g</td>
-          </tr>
-        </tbody>
-      </table>
+        <table class="macro-table">
+          <thead>
+            <tr>
+              <th>CALORIES (KCAL)</th>
+              <th>PROTEIN (G)</th>
+              <th>CARBS (G)</th>
+              <th>FATS (G)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="tot-kcal">0</td>
+              <td id="tot-p">0g</td>
+              <td id="tot-c">0g</td>
+              <td id="tot-f">0g</td>
+            </tr>
+          </tbody>
+        </table>
 
-      <div id="meals-container"></div>
+        <div id="meals-container"></div>
+        <div id="supp-container"></div>
 
-      <div class="pdf-footer-notes">
-        <b>Important Instructions:</b><br>
-        • Drink at least <b>3.5 – 4 Litres</b> of water daily.<br>
-        • Do not skip any meal; follow the exact schedule around your workout time.<br>
-        • Use minimum oil/ghee for cooking (1 tsp max per meal).<br>
-        • Consistency is the key for results — stay consistent!
+        <div class="pdf-footer-notes">
+          <b>Important Instructions:</b><br>
+          • Drink at least <b>3.5 – 4 Litres</b> of water daily.<br>
+          • Do not skip any meal; follow the exact schedule around your workout time.<br>
+          • Use minimum oil/ghee for cooking (1 tsp max per meal).<br>
+          • Consistency is the key for results — stay consistent!
+        </div>
       </div>
     </div>
 
@@ -269,6 +277,7 @@
 <script>
   const FOODS = {
     protein: [
+      { id: 'whey', name: 'Whey Protein', type: 'both', unit: 'scoop', p: 24, c: 2, f: 1.5, max: 2 },
       { id: 'eggs', name: 'Whole Eggs', type: 'nonveg', unit: 'egg', p: 6, c: 0.5, f: 5, max: 6 },
       { id: 'eggwhites', name: 'Egg Whites', type: 'nonveg', unit: 'egg', p: 3.6, c: 0.2, f: 0, max: 8 },
       { id: 'chicken', name: 'Chicken Breast (Raw)', type: 'nonveg', unit: 'g', p: 0.23, c: 0, f: 0.02, max: 200 },
@@ -303,6 +312,13 @@
       { id: 'mixsalad', name: '1 Bowl Salad (Cucumber + Tomato + Carrot + Lemon)', type: 'both' },
       { id: 'koshimbir', name: '1 Bowl Koshimbir (Kakdi + Onion + Coriander)', type: 'both' },
       { id: 'greens', name: '1 Bowl Steamed Greens / Beetroot + Cucumber', type: 'both' }
+    ],
+    supp: [
+      { id: 'bcaa', name: 'BCAA', timing: 'Intra-Workout (1 serving in water)' },
+      { id: 'creatine', name: 'Creatine', timing: 'Post-Workout (3-5g daily in water)' },
+      { id: 'preworkout', name: 'Pre-Workout', timing: '20-30 min Before Workout (1 scoop)' },
+      { id: 'larginine', name: 'L-Arginine', timing: '30 min Before Workout (in water)' },
+      { id: 'lcarnitine', name: 'L-Carnitine', timing: '30 min Before Workout (1 serving)' }
     ]
   };
 
@@ -310,14 +326,15 @@
     protein: ['paneer', 'soya', 'dal', 'sprouts', 'curd'],
     carb: ['oats', 'roti', 'jowar', 'rice', 'poha'],
     fat: ['pb', 'almonds', 'peanuts'],
-    salad: ['mixsalad', 'koshimbir']
+    salad: ['mixsalad', 'koshimbir'],
+    supp: []
   };
 
   let currentPlanData = null;
 
   function renderFoods() {
     const dt = document.getElementById('dietType').value;
-    ['protein', 'carb', 'fat', 'salad'].forEach(cat => {
+    ['protein', 'carb', 'fat', 'salad', 'supp'].forEach(cat => {
       const wrap = document.getElementById(cat + '-chips');
       wrap.innerHTML = '';
       FOODS[cat].forEach(item => {
@@ -327,7 +344,7 @@
         div.textContent = item.name;
         div.onclick = () => {
           if (selected[cat].includes(item.id)) {
-            if (cat === 'salad' || selected[cat].length > 1) {
+            if (cat === 'salad' || cat === 'supp' || selected[cat].length > 1) {
               selected[cat] = selected[cat].filter(x => x !== item.id);
             }
           } else {
@@ -356,6 +373,10 @@
   function formatQty(food, targetMacro, macroKey) {
     let raw = targetMacro / (food[macroKey] || 1);
     let capped = Math.min(food.max || 999, raw);
+    if (food.unit === 'scoop') {
+      const sc = Math.max(1, Math.round(capped));
+      return `${sc} ${sc > 1 ? 'Scoops' : 'Scoop'} ${food.name}`;
+    }
     if (food.unit === 'egg' || food.unit === 'roti' || food.unit === 'bhakri' || food.unit === 'pc') {
       return Math.max(1, Math.round(capped)) + ' ' + food.name;
     }
@@ -426,6 +447,7 @@
     const cList = selected.carb.length ? selected.carb : ['roti', 'rice'];
     const fList = selected.fat.length ? selected.fat : ['almonds'];
     const sList = selected.salad;
+    const suppList = selected.supp.map(id => getFood('supp', id)).filter(Boolean);
 
     let mealsArray = [];
     let mealsHTML = '';
@@ -484,7 +506,8 @@
       dietType: dietType === 'veg' ? 'PURE VEG' : 'NON-VEG',
       mealCount, today, goalText,
       targetKcal, targetP, targetC, targetF,
-      meals: mealsArray
+      meals: mealsArray,
+      supplements: suppList
     };
 
     document.getElementById('pdf-client-meta').innerHTML = `
@@ -499,63 +522,76 @@
     document.getElementById('tot-c').textContent = targetC + 'g';
     document.getElementById('tot-f').textContent = targetF + 'g';
     document.getElementById('meals-container').innerHTML = mealsHTML;
+
+    const suppContainer = document.getElementById('supp-container');
+    if (suppList.length > 0) {
+      suppContainer.innerHTML = `
+        <div class="supp-box">
+          <b>Recommended Supplements Schedule:</b><br>
+          ${suppList.map(s => `• <b>${s.name}</b>: ${s.timing}`).join('<br>')}
+        </div>
+      `;
+    } else {
+      suppContainer.innerHTML = '';
+    }
+
     document.getElementById('plan-output').style.display = 'block';
     document.getElementById('plan-output').scrollIntoView({ behavior: 'smooth' });
   }
 
-  // ===== VECTOR jsPDF GENERATOR (100% NEVER BLANK!) =====
+  // ===== ATTRACTIVE VECTOR jsPDF GENERATOR =====
   function buildVectorPDF() {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
     const d = currentPlanData;
 
-    // Outer Page Border
-    doc.setDrawColor(15, 37, 55);
-    doc.setLineWidth(0.8);
-    doc.rect(8, 8, 194, 281);
+    function drawFrame() {
+      doc.setDrawColor(15, 37, 55);
+      doc.setLineWidth(0.7);
+      doc.rect(7, 7, 196, 283);
+      doc.setDrawColor(212, 175, 55);
+      doc.setLineWidth(0.3);
+      doc.rect(8.5, 8.5, 193, 280);
+    }
+    drawFrame();
 
-    // Header Logo Box
+    // Top Navy Banner
     doc.setFillColor(15, 37, 55);
-    doc.roundedRect(14, 14, 18, 18, 3, 3, 'F');
-    doc.setDrawColor(212, 175, 55);
-    doc.setLineWidth(0.6);
-    doc.roundedRect(14, 14, 18, 18, 3, 3, 'S');
+    doc.rect(8.5, 8.5, 193, 28, 'F');
+    doc.setFillColor(212, 175, 55);
+    doc.rect(8.5, 35.5, 193, 1.5, 'F');
+
+    // Title (Only Personalized Client Nutrition Plan)
     doc.setTextColor(212, 175, 55);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(13);
-    doc.text('FP', 23, 25.5, { align: 'center' });
-
-    // Brand Title (No personal name)
-    doc.setTextColor(15, 37, 55);
-    doc.setFontSize(18);
-    doc.text('FITDIET PRO', 36, 22);
+    doc.setFontSize(15.5);
+    doc.text('Personalized Client Nutrition Plan', 15, 21);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.5);
-    doc.setTextColor(100, 116, 139);
-    doc.text('Personalized Client Nutrition Plan', 36, 28);
+    doc.setFontSize(9);
+    doc.setTextColor(203, 213, 225);
+    doc.text('Custom Macro-Balanced Meal Schedule', 15, 27.5);
 
     // Client Info Right Side
-    doc.setFontSize(9.5);
-    doc.setTextColor(30, 41, 59);
-    doc.setFont('helvetica', 'bold');
-    doc.text(`Client: ${d.name} (${d.gender}, ${d.age}y)`, 196, 17, { align: 'right' });
-    doc.setFont('helvetica', 'normal');
-    doc.text(`Stats: ${d.weight} kg  |  ${d.height} cm`, 196, 22, { align: 'right' });
-    doc.text(`Type: ${d.dietType}  |  ${d.mealCount} Meals`, 196, 27, { align: 'right' });
-    doc.text(`Date: ${d.today}`, 196, 32, { align: 'right' });
-
-    // Gold Divider
-    doc.setDrawColor(212, 175, 55);
-    doc.setLineWidth(1);
-    doc.line(14, 36, 196, 36);
-
-    // Plan Title Strip
-    doc.setFillColor(15, 37, 55);
-    doc.roundedRect(14, 40, 182, 10, 2, 2, 'F');
+    doc.setFontSize(9);
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
+    doc.text(`Client: ${d.name} (${d.gender}, ${d.age}y)`, 196, 15.5, { align: 'right' });
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(226, 232, 240);
+    doc.text(`Stats: ${d.weight} kg  |  ${d.height} cm`, 196, 21, { align: 'right' });
+    doc.text(`Type: ${d.dietType}  |  ${d.mealCount} Meals`, 196, 26.5, { align: 'right' });
+    doc.text(`Date: ${d.today}`, 196, 32, { align: 'right' });
+
+    // Plan Title Strip
+    doc.setFillColor(241, 245, 249);
+    doc.roundedRect(14, 41, 182, 9, 1.5, 1.5, 'F');
+    doc.setDrawColor(203, 213, 225);
+    doc.setLineWidth(0.3);
+    doc.roundedRect(14, 41, 182, 9, 1.5, 1.5, 'S');
+    doc.setTextColor(15, 37, 55);
+    doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
-    doc.text(d.goalText, 105, 46.8, { align: 'center' });
+    doc.text(d.goalText, 105, 47, { align: 'center' });
 
     // Daily Macro Summary Table
     const boxW = 44;
@@ -564,39 +600,37 @@
     const vals = [`${d.targetKcal}`, `${d.targetP}g`, `${d.targetC}g`, `${d.targetF}g`];
     for (let i = 0; i < 4; i++) {
       const x = startX + i * (boxW + 2);
-      doc.setFillColor(226, 232, 240);
-      doc.rect(x, 54, boxW, 6.5, 'F');
+      doc.setFillColor(15, 37, 55);
+      doc.rect(x, 53, boxW, 6.5, 'F');
       doc.setFillColor(248, 250, 252);
-      doc.rect(x, 60.5, boxW, 9, 'F');
+      doc.rect(x, 59.5, boxW, 9.5, 'F');
       doc.setDrawColor(203, 213, 225);
       doc.setLineWidth(0.3);
-      doc.rect(x, 54, boxW, 15.5, 'S');
+      doc.rect(x, 53, boxW, 16, 'S');
 
-      doc.setTextColor(15, 37, 55);
+      doc.setTextColor(212, 175, 55);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(7.5);
-      doc.text(labels[i], x + boxW / 2, 58.5, { align: 'center' });
-      doc.setFontSize(12);
-      doc.text(vals[i], x + boxW / 2, 66.8, { align: 'center' });
+      doc.text(labels[i], x + boxW / 2, 57.4, { align: 'center' });
+      doc.setTextColor(15, 37, 55);
+      doc.setFontSize(12.5);
+      doc.text(vals[i], x + boxW / 2, 66.2, { align: 'center' });
     }
 
     // Meals
-    let y = 75;
+    let y = 73;
     d.meals.forEach(m => {
       const foodLines = doc.splitTextToSize(m.items, 174);
       const noteLines = m.note ? doc.splitTextToSize(`Note: ${m.note}`, 174) : [];
       const saladLines = m.salad ? doc.splitTextToSize(`Salad: ${m.salad}`, 174) : [];
-      const cardH = 17 + (foodLines.length * 4.5) + (noteLines.length * 4) + (saladLines.length * 4.5);
+      const cardH = 16.5 + (foodLines.length * 4.4) + (noteLines.length * 3.8) + (saladLines.length * 4.2);
 
-      if (y + cardH > 265) {
+      if (y + cardH > 268) {
         doc.addPage();
-        doc.setDrawColor(15, 37, 55);
-        doc.setLineWidth(0.8);
-        doc.rect(8, 8, 194, 281);
+        drawFrame();
         y = 16;
       }
 
-      // Meal Card BG
       if (m.workout) doc.setFillColor(240, 253, 244);
       else doc.setFillColor(255, 255, 255);
       doc.roundedRect(14, y, 182, cardH, 1.5, 1.5, 'F');
@@ -605,76 +639,100 @@
       doc.setLineWidth(0.3);
       doc.roundedRect(14, y, 182, cardH, 1.5, 1.5, 'S');
 
-      // Left Accent Strip
       if (m.workout) doc.setFillColor(22, 163, 74);
       else doc.setFillColor(15, 37, 55);
-      doc.rect(14, y, 2.2, cardH, 'F');
+      doc.rect(14, y, 2.4, cardH, 'F');
 
-      // Title + Time Badge
       doc.setTextColor(15, 37, 55);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10.5);
-      doc.text(m.title, 19, y + 6);
+      doc.setFontSize(10.2);
+      doc.text(m.title, 19, y + 5.8);
 
       doc.setFillColor(254, 243, 199);
-      doc.roundedRect(166, y + 2, 27, 5.5, 1, 1, 'F');
+      doc.roundedRect(166, y + 2, 27, 5.2, 1, 1, 'F');
       doc.setTextColor(146, 64, 14);
-      doc.setFontSize(8.5);
-      doc.text(m.time, 179.5, y + 5.8, { align: 'center' });
+      doc.setFontSize(8.2);
+      doc.text(m.time, 179.5, y + 5.6, { align: 'center' });
 
-      // Food Items
-      let cy = y + 11.5;
+      let cy = y + 11;
       doc.setTextColor(30, 41, 59);
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
+      doc.setFontSize(9.3);
       doc.text(foodLines, 19, cy);
-      cy += foodLines.length * 4.5;
+      cy += foodLines.length * 4.4;
 
       if (noteLines.length) {
         doc.setTextColor(71, 85, 105);
-        doc.setFontSize(8.5);
+        doc.setFontSize(8.2);
         doc.text(noteLines, 19, cy);
-        cy += noteLines.length * 4;
+        cy += noteLines.length * 3.8;
       }
 
       if (saladLines.length) {
         doc.setTextColor(21, 128, 61);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.5);
+        doc.setFontSize(8.3);
         doc.text(saladLines, 19, cy);
-        cy += saladLines.length * 4.5;
+        cy += saladLines.length * 4.2;
       }
 
-      // Macro Bar
       doc.setFillColor(241, 245, 249);
-      doc.rect(19, cy - 1, 173, 5.5, 'F');
+      doc.rect(19, cy - 1, 173, 5.4, 'F');
       doc.setTextColor(15, 37, 55);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
-      doc.text(`Calories: ${m.kcal} kcal`, 40, cy + 2.8, { align: 'center' });
-      doc.text(`Protein: ${m.p}g`, 85, cy + 2.8, { align: 'center' });
-      doc.text(`Carbs: ${m.c}g`, 130, cy + 2.8, { align: 'center' });
-      doc.text(`Fat: ${m.f}g`, 170, cy + 2.8, { align: 'center' });
+      doc.setFontSize(7.9);
+      doc.text(`Calories: ${m.kcal} kcal`, 40, cy + 2.7, { align: 'center' });
+      doc.text(`Protein: ${m.p}g`, 85, cy + 2.7, { align: 'center' });
+      doc.text(`Carbs: ${m.c}g`, 130, cy + 2.7, { align: 'center' });
+      doc.text(`Fat: ${m.f}g`, 170, cy + 2.7, { align: 'center' });
 
-      y += cardH + 3.5;
+      y += cardH + 3.2;
     });
 
+    // Supplements Box (If any selected)
+    if (d.supplements && d.supplements.length > 0) {
+      const suppH = 9 + (d.supplements.length * 4.5);
+      if (y + suppH > 276) { doc.addPage(); drawFrame(); y = 16; }
+      doc.setFillColor(255, 251, 235);
+      doc.roundedRect(14, y + 1, 182, suppH, 1.5, 1.5, 'F');
+      doc.setDrawColor(212, 175, 55);
+      doc.setLineWidth(0.4);
+      doc.roundedRect(14, y + 1, 182, suppH, 1.5, 1.5, 'S');
+      doc.setFillColor(212, 175, 55);
+      doc.rect(14, y + 1, 2.4, suppH, 'F');
+
+      doc.setTextColor(15, 37, 55);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.text('Recommended Supplements Schedule:', 19, y + 6.5);
+
+      let sy = y + 11.5;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(30, 41, 59);
+      d.supplements.forEach(s => {
+        doc.text(`• ${s.name}: ${s.timing}`, 19, sy);
+        sy += 4.5;
+      });
+      y += suppH + 3.5;
+    }
+
     // Footer Notes Box
-    if (y + 24 > 282) { doc.addPage(); y = 16; }
+    if (y + 23 > 282) { doc.addPage(); drawFrame(); y = 16; }
     doc.setFillColor(248, 250, 252);
-    doc.roundedRect(14, y + 2, 182, 22, 1.5, 1.5, 'F');
+    doc.roundedRect(14, y + 1, 182, 22, 1.5, 1.5, 'F');
     doc.setDrawColor(203, 213, 225);
-    doc.roundedRect(14, y + 2, 182, 22, 1.5, 1.5, 'S');
+    doc.roundedRect(14, y + 1, 182, 22, 1.5, 1.5, 'S');
     doc.setTextColor(15, 37, 55);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
-    doc.text('Important Instructions:', 18, y + 7.5);
+    doc.text('Important Instructions:', 18, y + 6.5);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
+    doc.setFontSize(8.3);
     doc.setTextColor(51, 65, 85);
-    doc.text('• Drink at least 3.5 - 4 Litres of water daily.', 18, y + 12);
-    doc.text('• Do not skip any meal; follow the exact schedule around your workout time.', 18, y + 16);
-    doc.text('• Use minimum oil/ghee for cooking (1 tsp max per meal). Stay consistent!', 18, y + 20);
+    doc.text('• Drink at least 3.5 - 4 Litres of water daily.', 18, y + 11);
+    doc.text('• Do not skip any meal; follow the exact schedule around your workout time.', 18, y + 15);
+    doc.text('• Use minimum oil/ghee for cooking (1 tsp max per meal). Stay consistent!', 18, y + 19);
 
     return doc;
   }
@@ -682,14 +740,14 @@
   function downloadPDF() {
     if (!currentPlanData) return alert('Pahile Generate Pro Diet Plan var click kara!');
     const doc = buildVectorPDF();
-    const fileName = currentPlanData.name.replace(/\s+/g, '_') + '_FitDiet_Pro.pdf';
+    const fileName = currentPlanData.name.replace(/\s+/g, '_') + '_Nutrition_Plan.pdf';
     doc.save(fileName);
   }
 
   async function shareWhatsAppPDF() {
     if (!currentPlanData) return alert('Pahile Generate Pro Diet Plan var click kara!');
     const doc = buildVectorPDF();
-    const fileName = currentPlanData.name.replace(/\s+/g, '_') + '_FitDiet_Pro.pdf';
+    const fileName = currentPlanData.name.replace(/\s+/g, '_') + '_Nutrition_Plan.pdf';
 
     try {
       const dataUri = doc.output('datauristring');
@@ -706,8 +764,8 @@
         });
 
         await Share.share({
-          title: 'FITDIET PRO Plan',
-          text: 'FITDIET PRO Diet Plan for ' + currentPlanData.name,
+          title: 'Personalized Client Nutrition Plan',
+          text: 'Nutrition Plan for ' + currentPlanData.name,
           url: savedFile.uri,
           dialogTitle: 'Share PDF on WhatsApp'
         });
@@ -719,8 +777,8 @@
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: 'FITDIET PRO Plan',
-          text: 'FITDIET PRO Diet Plan for ' + currentPlanData.name
+          title: 'Personalized Client Nutrition Plan',
+          text: 'Nutrition Plan for ' + currentPlanData.name
         });
       } else {
         doc.save(fileName);
