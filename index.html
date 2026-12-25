@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FitDiet Pro | Classic Coach Edition</title>
+  <title>FitDiet Pro | Coach Yash Ghatge</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0f1115;
@@ -16,7 +16,6 @@
       --emerald: #10b981;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 60px; }
@@ -27,7 +26,7 @@
       background: linear-gradient(145deg, #181b21, #121418);
       border-radius: 14px; margin-bottom: 16px;
     }
-    .header h1 { color: var(--gold); font-size: 22px; letter-spacing: 0.5px; }
+    .header h1 { color: var(--gold); font-size: 24px; letter-spacing: 1px; font-weight: 800; }
     .header p { color: var(--muted); font-size: 12px; margin-top: 4px; }
 
     .card {
@@ -35,7 +34,7 @@
       border-radius: 14px; padding: 16px; margin-bottom: 14px;
     }
     .card-title {
-      font-size: 14px; font-weight: 600; color: var(--gold);
+      font-size: 14px; font-weight: 700; color: var(--gold);
       margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.6px;
       border-bottom: 1px solid var(--border); padding-bottom: 8px;
     }
@@ -45,8 +44,7 @@
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input, select {
       width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 14px;
-      outline: none;
+      color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 14px; outline: none;
     }
     input:focus, select:focus { border-color: var(--gold); }
 
@@ -63,57 +61,64 @@
 
     .btn {
       width: 100%; padding: 13px; border: none; border-radius: 10px;
-      font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s;
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
-    .btn-primary { background: var(--gold); color: #111; margin-top: 8px; }
+    .btn-primary { background: var(--gold); color: #111; margin-top: 10px; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    .btn-pdf { background: var(--emerald); color: #0b1914; }
+    .btn-pdf { background: var(--emerald); color: #052e1e; }
     .btn-wa { background: #25D366; color: #062b14; }
 
     #plan-output { display: none; }
+
+    /* PRO PDF DESIGN */
     .pdf-box {
-      background: #14171d; border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; color: #f3f4f6;
+      background: #111318; border: 2px solid var(--gold);
+      border-radius: 14px; padding: 20px; color: #f3f4f6;
     }
     .pdf-head {
       display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 14px;
+      border-bottom: 2px solid var(--gold); padding-bottom: 12px; margin-bottom: 16px;
     }
-    .pdf-head h2 { color: var(--gold); font-size: 18px; }
-    .pdf-head span { font-size: 11px; color: var(--muted); }
+    .pdf-head h2 { color: var(--gold); font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+    .pdf-head .sub { font-size: 11px; color: #cbd5e1; margin-top: 3px; display: block; }
+    .pdf-badge {
+      background: var(--gold); color: #111; padding: 5px 10px; border-radius: 6px;
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+    }
 
     .macro-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
     }
     .macro-box {
-      background: var(--card-2); border: 1px solid var(--border);
+      background: #1a1d24; border: 1px solid #2e3440;
+      border-top: 3px solid var(--gold);
       border-radius: 10px; padding: 10px; text-align: center;
     }
-    .macro-box .val { font-size: 16px; font-weight: 700; color: var(--gold); }
-    .macro-box .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+    .macro-box .val { font-size: 18px; font-weight: 800; color: var(--gold); }
+    .macro-box .lbl { font-size: 10px; color: #9ca3af; text-transform: uppercase; margin-top: 3px; font-weight: 600; }
 
     .meal-card {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-left: 3px solid var(--gold); border-radius: 10px;
-      padding: 12px; margin-bottom: 10px; page-break-inside: avoid;
+      background: #1a1d24; border: 1px solid #2c313c;
+      border-left: 4px solid var(--gold); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px; page-break-inside: avoid;
     }
     .meal-top {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
     }
-    .meal-name { font-size: 13px; font-weight: 700; color: #fff; }
-    .meal-kcal { font-size: 12px; font-weight: 600; color: var(--emerald); }
-    .meal-items { font-size: 12px; color: #d1d5db; line-height: 1.5; margin-bottom: 6px; }
+    .meal-name { font-size: 13px; font-weight: 700; color: #ffffff; }
+    .meal-kcal { font-size: 12px; font-weight: 700; color: var(--emerald); background: rgba(16,185,129,0.12); padding: 3px 8px; border-radius: 6px; }
+    .meal-items { font-size: 12.5px; color: #e5e7eb; line-height: 1.5; margin-bottom: 6px; }
     .meal-macros {
-      font-size: 11px; color: var(--muted); display: flex; gap: 12px;
-      border-top: 1px dashed var(--border); padding-top: 5px;
+      font-size: 11px; color: #9ca3af; display: flex; gap: 14px;
+      border-top: 1px dashed #374151; padding-top: 6px;
     }
-    .meal-macros b { color: var(--text); }
+    .meal-macros b { color: var(--gold); }
 
     .coach-note {
-      margin-top: 12px; font-size: 11px; color: var(--muted); text-align: center;
-      border-top: 1px solid var(--border); padding-top: 8px;
+      margin-top: 14px; font-size: 11px; color: #9ca3af; text-align: center;
+      border-top: 1px solid #2c313c; padding-top: 10px; line-height: 1.5;
     }
+    .coach-note b { color: var(--gold); }
   </style>
 </head>
 <body>
@@ -161,7 +166,7 @@
   </div>
 
   <div class="card">
-    <div class="card-title">2. Select Available Foods (Click to Toggle)</div>
+    <div class="card-title">2. Select Available Foods</div>
     <div class="food-group-title">Protein Sources</div>
     <div class="chip-wrap" id="protein-chips"></div>
 
@@ -171,7 +176,7 @@
     <div class="food-group-title">Healthy Fats</div>
     <div class="chip-wrap" id="fat-chips"></div>
 
-    <button class="btn btn-primary" onclick="generateDiet()">Generate 6-Meal Pro Diet Plan</button>
+    <button class="btn btn-primary" onclick="generateDiet()">Generate Pro Diet Plan</button>
   </div>
 
   <div id="plan-output">
@@ -179,12 +184,9 @@
       <div class="pdf-head">
         <div>
           <h2 id="out-name">Client Diet Plan</h2>
-          <span id="out-meta">Goal • Level • Diet Type</span>
+          <span class="sub" id="out-meta">Goal • Level • Diet Type</span>
         </div>
-        <div style="text-align:right">
-          <span style="color:var(--gold); font-weight:600; display:block;">FITDIET PRO</span>
-          <span>6-Meal Custom Plan</span>
-        </div>
+        <div class="pdf-badge">FITDIET PRO</div>
       </div>
 
       <div class="macro-grid">
@@ -197,13 +199,14 @@
       <div id="meals-container"></div>
 
       <div class="coach-note">
-        Drink 3.5 – 4 Litres of water daily • Stick to exact raw/cooked weights • Prepared by Coach Yash Ghatge
+        💧 Drink <b>3.5 – 4 Litres</b> of water daily • Follow exact raw/cooked weights<br>
+        Designed by <b>Coach Yash Ghatge</b> • IFSA Certified Personal Trainer
       </div>
     </div>
 
     <div class="btn-row">
       <button class="btn btn-pdf" onclick="downloadPDF()">Download Pro PDF</button>
-      <button class="btn btn-wa" onclick="shareWhatsApp()">Share on WhatsApp</button>
+      <button class="btn btn-wa" onclick="shareWhatsAppPDF()">Share PDF on WhatsApp</button>
     </div>
   </div>
 </div>
@@ -231,12 +234,10 @@
   };
 
   let selected = {
-    protein: ['eggs', 'chicken', 'paneer', 'soya', 'curd'],
+    protein: ['eggs', 'chicken', 'paneer', 'soya'],
     carb: ['oats', 'rice', 'roti'],
     fat: ['pb', 'almonds']
   };
-
-  let latestWaText = '';
 
   function renderFoods() {
     const dt = document.getElementById('dietType').value;
@@ -261,9 +262,7 @@
     });
   }
 
-  function getFood(cat, id) {
-    return FOODS[cat].find(x => x.id === id);
-  }
+  function getFood(cat, id) { return FOODS[cat].find(x => x.id === id); }
 
   function generateDiet() {
     const name = document.getElementById('cName').value || 'Client';
@@ -284,7 +283,6 @@
     if (goal === 'gain') { targetKcal = tdee + 350; goalText = 'Lean Gain'; }
 
     targetKcal = Math.max(1300, Math.round(targetKcal));
-
     let targetP = Math.round(weight * (goal === 'fatloss' ? 2.0 : 1.8));
     let targetF = Math.round((targetKcal * 0.25) / 9);
     let targetC = Math.round((targetKcal - (targetP * 4) - (targetF * 9)) / 4);
@@ -303,8 +301,6 @@
     const fList = selected.fat;
 
     let mealsHTML = '';
-    latestWaText = `*FITDIET PRO - ${name.toUpperCase()}*\nGoal: ${goalText} | ${dietType.toUpperCase()}\nDaily Target: ${targetKcal} kcal (P:${targetP}g | C:${targetC}g | F:${targetF}g)\n\n`;
-
     splits.forEach((m, i) => {
       const mP = Math.round(targetP * m.pct);
       const mC = Math.round(targetC * m.pct);
@@ -315,7 +311,7 @@
       const cFood = getFood('carb', cList[i % cList.length]);
       const fFood = getFood('fat', fList[i % fList.length]);
 
-      let pQty = pFood.unit === 'egg' ? Math.max(1, Math.round(mP / pFood.p)) + ' Eggs' : Math.max(20, Math.round(mP / pFood.p)) + 'g';
+      let pQty = pFood.unit === 'egg' ? Math.max(1, Math.round(mP / pFood.p)) + ' Eggs' : Math.min(250, Math.max(20, Math.round(mP / pFood.p))) + 'g';
       let cQty = cFood.unit === 'roti' ? Math.max(1, Math.round(mC / cFood.c)) + ' Roti' : Math.max(30, Math.round(mC / cFood.c)) + 'g';
       let fQty = (i === 0 || i === 1 || i === 5) ? Math.max(10, Math.round(mF / fFood.f)) + 'g ' + fFood.name : '';
 
@@ -335,11 +331,7 @@
           </div>
         </div>
       `;
-
-      latestWaText += `*${m.title}* (${mKcal} kcal)\n• ${itemsText}\n• P: ${mP}g | C: ${mC}g | F: ${mF}g\n\n`;
     });
-
-    latestWaText += `💧 Water: 3.5-4L/day\nPrepared by Coach Yash Ghatge`;
 
     document.getElementById('out-name').textContent = name + ' — 6-Meal Diet Plan';
     document.getElementById('out-meta').textContent = `${goalText} • ${dietType.toUpperCase()} • ${weight}kg / ${height}cm`;
@@ -352,26 +344,47 @@
     document.getElementById('plan-output').scrollIntoView({ behavior: 'smooth' });
   }
 
-  function downloadPDF() {
-    const element = document.getElementById('pdf-content');
-    const name = document.getElementById('cName').value || 'Client';
-    html2pdf().set({
+  function getPdfOptions(fileName) {
+    return {
       margin: 6,
-      filename: `${name.replace(/\s+/g, '_')}_Diet_Plan.pdf`,
+      filename: fileName,
       image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, backgroundColor: '#14171d' },
+      html2canvas: { scale: 2, backgroundColor: '#111318' },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    }).from(element).save();
+    };
   }
 
-  function shareWhatsApp() {
-    const url = 'https://wa.me/?text=' + encodeURIComponent(latestWaText);
-    window.open(url, '_blank');
+  function downloadPDF() {
+    const element = document.getElementById('pdf-content');
+    const name = (document.getElementById('cName').value || 'Client').replace(/\s+/g, '_');
+    html2pdf().set(getPdfOptions(`${name}_FitDiet_Pro.pdf`)).from(element).save();
+  }
+
+  async function shareWhatsAppPDF() {
+    const element = document.getElementById('pdf-content');
+    const rawName = document.getElementById('cName').value || 'Client';
+    const fileName = `${rawName.replace(/\s+/g, '_')}_FitDiet_Pro.pdf`;
+
+    try {
+      const pdfBlob = await html2pdf().set(getPdfOptions(fileName)).from(element).outputPdf('blob');
+      const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'FITDIET PRO Plan',
+          text: `FITDIET PRO 6-Meal Plan for ${rawName} — Coach Yash Ghatge`
+        });
+      } else {
+        downloadPDF();
+        alert('PDF डाउनलोड झाली आहे! आता WhatsApp मध्ये जाऊन ती फाईल पाठवा.');
+      }
+    } catch (err) {
+      console.log('Share error:', err);
+    }
   }
 
   renderFoods();
 </script>
 </body>
 </html>
-
-
