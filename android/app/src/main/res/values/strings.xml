@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FitDiet Pro</string>
+    <string name="title_activity_main">FitDiet Pro</string>
+    <string name="package_name">com.yash.fitdietpro</string>
+    <string name="custom_url_scheme">com.yash.fitdietpro</string>
+</resources>
