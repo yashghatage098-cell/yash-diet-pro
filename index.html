@@ -48,11 +48,11 @@
     }
     input:focus, select:focus { border-color: var(--gold); }
 
-    .food-group-title { font-size: 12px; color: var(--emerald); font-weight: 600; margin: 10px 0 6px; }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .food-group-title { font-size: 12px; color: var(--emerald); font-weight: 600; margin: 12px 0 6px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip {
       background: var(--card-2); border: 1px solid var(--border);
-      padding: 7px 12px; border-radius: 20px; font-size: 12px; cursor: pointer;
+      padding: 7px 11px; border-radius: 20px; font-size: 11.5px; cursor: pointer;
       user-select: none; transition: 0.2s;
     }
     .chip.active {
@@ -63,7 +63,7 @@
       width: 100%; padding: 13px; border: none; border-radius: 10px;
       font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
-    .btn-primary { background: var(--gold); color: #111; margin-top: 10px; }
+    .btn-primary { background: var(--gold); color: #111; margin-top: 12px; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .btn-pdf { background: var(--emerald); color: #052e1e; }
     .btn-wa { background: #25D366; color: #062b14; }
@@ -108,6 +108,7 @@
     .meal-name { font-size: 13px; font-weight: 700; color: #ffffff; }
     .meal-kcal { font-size: 12px; font-weight: 700; color: var(--emerald); background: rgba(16,185,129,0.12); padding: 3px 8px; border-radius: 6px; }
     .meal-items { font-size: 12.5px; color: #e5e7eb; line-height: 1.5; margin-bottom: 6px; }
+    .meal-salad { font-size: 11.5px; color: #34d399; margin-bottom: 6px; }
     .meal-macros {
       font-size: 11px; color: #9ca3af; display: flex; gap: 14px;
       border-top: 1px dashed #374151; padding-top: 6px;
@@ -158,23 +159,26 @@
       </div>
       <div><label>Diet Preference</label>
         <select id="dietType" onchange="renderFoods()">
+          <option value="veg">Pure Veg (Fakta Veg)</option>
           <option value="nonveg">Non-Veg (Eggs / Chicken / Veg Mix)</option>
-          <option value="veg">Pure Veg</option>
         </select>
       </div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-title">2. Select Available Foods</div>
+    <div class="card-title">2. Select Available Foods (Daily Home Foods)</div>
     <div class="food-group-title">Protein Sources</div>
     <div class="chip-wrap" id="protein-chips"></div>
 
-    <div class="food-group-title">Carb Sources</div>
+    <div class="food-group-title">Carb Sources (Rozchya Jevnatle)</div>
     <div class="chip-wrap" id="carb-chips"></div>
 
     <div class="food-group-title">Healthy Fats</div>
     <div class="chip-wrap" id="fat-chips"></div>
+
+    <div class="food-group-title">Salad / Fibre (Daily Meals)</div>
+    <div class="chip-wrap" id="salad-chips"></div>
 
     <button class="btn btn-primary" onclick="generateDiet()">Generate Pro Diet Plan</button>
   </div>
@@ -199,7 +203,7 @@
       <div id="meals-container"></div>
 
       <div class="coach-note">
-        💧 Drink <b>3.5 – 4 Litres</b> of water daily • Follow exact raw/cooked weights<br>
+        🥗 Daily Salad & Fibre included for digestion • Drink <b>3.5 – 4 Litres</b> water daily<br>
         Designed by <b>Coach Yash Ghatge</b> • IFSA Certified Personal Trainer
       </div>
     </div>
@@ -214,34 +218,55 @@
 <script>
   const FOODS = {
     protein: [
-      { id: 'eggs', name: 'Whole Eggs', type: 'nonveg', unit: 'egg', p: 6, c: 0.5, f: 5, kcal: 72 },
-      { id: 'chicken', name: 'Chicken Breast (Raw)', type: 'nonveg', unit: 'g', p: 0.23, c: 0, f: 0.02, kcal: 1.1 },
-      { id: 'paneer', name: 'Low-Fat Paneer', type: 'both', unit: 'g', p: 0.18, c: 0.03, f: 0.14, kcal: 2.1 },
-      { id: 'soya', name: 'Soya Chunks (Dry)', type: 'both', unit: 'g', p: 0.52, c: 0.33, f: 0.005, kcal: 3.45 },
-      { id: 'curd', name: 'Curd / Dahi', type: 'both', unit: 'g', p: 0.035, c: 0.045, f: 0.035, kcal: 0.6 },
-      { id: 'dal', name: 'Moong Dal (Dry)', type: 'both', unit: 'g', p: 0.24, c: 0.60, f: 0.01, kcal: 3.45 }
+      { id: 'eggs', name: 'Whole Eggs', type: 'nonveg', unit: 'egg', p: 6, c: 0.5, f: 5, max: 6 },
+      { id: 'eggwhites', name: 'Egg Whites', type: 'nonveg', unit: 'egg', p: 3.6, c: 0.2, f: 0, max: 8 },
+      { id: 'chicken', name: 'Chicken Breast (Raw)', type: 'nonveg', unit: 'g', p: 0.23, c: 0, f: 0.02, max: 220 },
+      { id: 'paneer', name: 'Low-Fat Paneer', type: 'both', unit: 'g', p: 0.18, c: 0.03, f: 0.14, max: 180 },
+      { id: 'soya', name: 'Soya Chunks (Dry)', type: 'both', unit: 'g', p: 0.52, c: 0.33, f: 0.005, max: 60 },
+      { id: 'curd', name: 'Curd / Dahi', type: 'both', unit: 'g', p: 0.035, c: 0.045, f: 0.035, max: 200 },
+      { id: 'dal', name: 'Moong Dal / Varan (Cooked)', type: 'both', unit: 'g', p: 0.07, c: 0.20, f: 0.005, max: 250 },
+      { id: 'sprouts', name: 'Matki / Moong Usal (Sprouts)', type: 'both', unit: 'g', p: 0.08, c: 0.18, f: 0.01, max: 200 },
+      { id: 'chana', name: 'Boiled Kala Chana / Rajma', type: 'both', unit: 'g', p: 0.09, c: 0.27, f: 0.02, max: 200 },
+      { id: 'milk', name: 'Toned Milk / Doodh (ml)', type: 'both', unit: 'ml', p: 0.032, c: 0.05, f: 0.03, max: 300 },
+      { id: 'tofu', name: 'Tofu', type: 'both', unit: 'g', p: 0.12, c: 0.02, f: 0.06, max: 180 }
     ],
     carb: [
-      { id: 'oats', name: 'Rolled Oats', type: 'both', unit: 'g', p: 0.13, c: 0.66, f: 0.07, kcal: 3.8 },
-      { id: 'rice', name: 'Brown Rice (Cooked)', type: 'both', unit: 'g', p: 0.026, c: 0.23, f: 0.01, kcal: 1.12 },
-      { id: 'roti', name: 'Whole Wheat Roti', type: 'both', unit: 'roti', p: 3, c: 15, f: 0.5, kcal: 77 },
-      { id: 'sweetpotato', name: 'Sweet Potato', type: 'both', unit: 'g', p: 0.016, c: 0.20, f: 0.001, kcal: 0.86 }
+      { id: 'oats', name: 'Rolled Oats', type: 'both', unit: 'g', p: 0.13, c: 0.66, f: 0.07, max: 80 },
+      { id: 'roti', name: 'Chapati / Whole Wheat Roti', type: 'both', unit: 'roti', p: 3, c: 15, f: 0.5, max: 4 },
+      { id: 'jowar', name: 'Jowar Bhakri (ज्वारी भाकरी)', type: 'both', unit: 'bhakri', p: 3, c: 22, f: 0.6, max: 3 },
+      { id: 'bajra', name: 'Bajra Bhakri (बाजरी भाकरी)', type: 'both', unit: 'bhakri', p: 3.5, c: 20, f: 1, max: 3 },
+      { id: 'rice', name: 'White / Brown Rice (Bhat)', type: 'both', unit: 'g', p: 0.026, c: 0.25, f: 0.005, max: 220 },
+      { id: 'poha', name: 'Kanda Poha (Cooked)', type: 'both', unit: 'g', p: 0.03, c: 0.25, f: 0.03, max: 180 },
+      { id: 'upma', name: 'Rava Upma (Cooked)', type: 'both', unit: 'g', p: 0.035, c: 0.23, f: 0.035, max: 180 },
+      { id: 'idli', name: 'Steamed Idli', type: 'both', unit: 'pc', p: 2, c: 12, f: 0.5, max: 4 },
+      { id: 'sweetpotato', name: 'Sweet Potato (Ratala)', type: 'both', unit: 'g', p: 0.016, c: 0.20, f: 0.001, max: 200 },
+      { id: 'banana', name: 'Banana (Keli)', type: 'both', unit: 'pc', p: 1.3, c: 27, f: 0.3, max: 2 }
     ],
     fat: [
-      { id: 'pb', name: 'Peanut Butter', type: 'both', unit: 'g', p: 0.25, c: 0.20, f: 0.50, kcal: 5.9 },
-      { id: 'almonds', name: 'Almonds (Badam)', type: 'both', unit: 'g', p: 0.21, c: 0.22, f: 0.50, kcal: 5.8 }
+      { id: 'pb', name: 'Peanut Butter', type: 'both', unit: 'g', p: 0.25, c: 0.20, f: 0.50, max: 30 },
+      { id: 'almonds', name: 'Almonds (Badam)', type: 'both', unit: 'g', p: 0.21, c: 0.22, f: 0.50, max: 25 },
+      { id: 'peanuts', name: 'Roasted Peanuts (Shengdana)', type: 'both', unit: 'g', p: 0.25, c: 0.16, f: 0.49, max: 30 },
+      { id: 'walnuts', name: 'Walnuts (Akrod)', type: 'both', unit: 'g', p: 0.15, c: 0.14, f: 0.65, max: 20 },
+      { id: 'ghee', name: 'Desi Cow Ghee', type: 'both', unit: 'tsp', p: 0, c: 0, f: 5, max: 2 }
+    ],
+    salad: [
+      { id: 'mixsalad', name: '1 Bowl Cucumber + Tomato + Carrot', type: 'both' },
+      { id: 'koshimbir', name: 'Koshimbir (Kakdi + Onion + Lemon)', type: 'both' },
+      { id: 'greens', name: 'Green Salad (Palak / Lettuce / Beet)', type: 'both' },
+      { id: 'sproutsalad', name: 'Sprouts + Tomato + Coriander Salad', type: 'both' }
     ]
   };
 
   let selected = {
-    protein: ['eggs', 'chicken', 'paneer', 'soya'],
-    carb: ['oats', 'rice', 'roti'],
-    fat: ['pb', 'almonds']
+    protein: ['paneer', 'soya', 'dal', 'sprouts', 'curd'],
+    carb: ['oats', 'roti', 'jowar', 'rice', 'poha'],
+    fat: ['pb', 'almonds', 'peanuts'],
+    salad: ['mixsalad', 'koshimbir']
   };
 
   function renderFoods() {
     const dt = document.getElementById('dietType').value;
-    ['protein', 'carb', 'fat'].forEach(cat => {
+    ['protein', 'carb', 'fat', 'salad'].forEach(cat => {
       const wrap = document.getElementById(cat + '-chips');
       wrap.innerHTML = '';
       FOODS[cat].forEach(item => {
@@ -251,7 +276,9 @@
         div.textContent = item.name;
         div.onclick = () => {
           if (selected[cat].includes(item.id)) {
-            if (selected[cat].length > 1) selected[cat] = selected[cat].filter(x => x !== item.id);
+            if (cat === 'salad' || selected[cat].length > 1) {
+              selected[cat] = selected[cat].filter(x => x !== item.id);
+            }
           } else {
             selected[cat].push(item.id);
           }
@@ -263,6 +290,18 @@
   }
 
   function getFood(cat, id) { return FOODS[cat].find(x => x.id === id); }
+
+  function formatQty(food, targetMacro, macroKey) {
+    let raw = targetMacro / (food[macroKey] || 1);
+    let capped = Math.min(food.max || 999, raw);
+    if (food.unit === 'egg') return Math.max(1, Math.round(capped)) + ' ' + food.name;
+    if (food.unit === 'roti') return Math.max(1, Math.round(capped)) + ' ' + food.name;
+    if (food.unit === 'bhakri') return Math.max(1, Math.round(capped)) + ' ' + food.name;
+    if (food.unit === 'pc') return Math.max(1, Math.round(capped)) + ' ' + food.name;
+    if (food.unit === 'tsp') return Math.max(1, Math.round(capped)) + ' tsp ' + food.name;
+    if (food.unit === 'ml') return Math.max(100, Math.round(capped / 10) * 10) + 'ml ' + food.name;
+    return Math.max(15, Math.round(capped)) + 'g ' + food.name;
+  }
 
   function generateDiet() {
     const name = document.getElementById('cName').value || 'Client';
@@ -288,17 +327,22 @@
     let targetC = Math.round((targetKcal - (targetP * 4) - (targetF * 9)) / 4);
 
     const splits = [
-      { title: 'Meal 1 • Breakfast (8:00 AM)', pct: 0.20 },
-      { title: 'Meal 2 • Mid-Morning (11:00 AM)', pct: 0.12 },
-      { title: 'Meal 3 • Lunch (1:30 PM)', pct: 0.23 },
-      { title: 'Meal 4 • Pre-Workout (5:00 PM)', pct: 0.12 },
-      { title: 'Meal 5 • Post-Workout (7:30 PM)', pct: 0.15 },
-      { title: 'Meal 6 • Dinner (9:30 PM)', pct: 0.18 }
+      { title: 'Meal 1 • Breakfast (8:00 AM)', pct: 0.20, salad: false },
+      { title: 'Meal 2 • Mid-Morning (11:00 AM)', pct: 0.12, salad: false },
+      { title: 'Meal 3 • Lunch (1:30 PM)', pct: 0.23, salad: true },
+      { title: 'Meal 4 • Pre-Workout (5:00 PM)', pct: 0.12, salad: false },
+      { title: 'Meal 5 • Post-Workout (7:30 PM)', pct: 0.15, salad: false },
+      { title: 'Meal 6 • Dinner (9:30 PM)', pct: 0.18, salad: true }
     ];
 
-    const pList = selected.protein.filter(id => !(dietType === 'veg' && getFood('protein', id).type === 'nonveg'));
-    const cList = selected.carb;
-    const fList = selected.fat;
+    const pList = selected.protein.filter(id => {
+      const f = getFood('protein', id);
+      return f && !(dietType === 'veg' && f.type === 'nonveg');
+    });
+    const finalPList = pList.length ? pList : ['paneer', 'soya', 'dal'];
+    const cList = selected.carb.length ? selected.carb : ['roti', 'rice'];
+    const fList = selected.fat.length ? selected.fat : ['almonds'];
+    const sList = selected.salad;
 
     let mealsHTML = '';
     splits.forEach((m, i) => {
@@ -307,15 +351,20 @@
       const mF = Math.round(targetF * m.pct);
       const mKcal = Math.round(targetKcal * m.pct);
 
-      const pFood = getFood('protein', pList[i % pList.length]);
+      const pFood = getFood('protein', finalPList[i % finalPList.length]);
       const cFood = getFood('carb', cList[i % cList.length]);
       const fFood = getFood('fat', fList[i % fList.length]);
 
-      let pQty = pFood.unit === 'egg' ? Math.max(1, Math.round(mP / pFood.p)) + ' Eggs' : Math.min(250, Math.max(20, Math.round(mP / pFood.p))) + 'g';
-      let cQty = cFood.unit === 'roti' ? Math.max(1, Math.round(mC / cFood.c)) + ' Roti' : Math.max(30, Math.round(mC / cFood.c)) + 'g';
-      let fQty = (i === 0 || i === 1 || i === 5) ? Math.max(10, Math.round(mF / fFood.f)) + 'g ' + fFood.name : '';
+      let itemsText = `${formatQty(pFood, mP, 'p')} + ${formatQty(cFood, mC, 'c')}`;
+      if (i === 0 || i === 1 || i === 5) {
+        itemsText += ` + ${formatQty(fFood, mF, 'f')}`;
+      }
 
-      let itemsText = `${pQty} ${pFood.name} + ${cQty} ${cFood.name}` + (fQty ? ` + ${fQty}` : '');
+      let saladHTML = '';
+      if (m.salad && sList.length > 0) {
+        const sFood = getFood('salad', sList[i % sList.length]);
+        saladHTML = `<div class="meal-salad">🥗 Salad: ${sFood.name}</div>`;
+      }
 
       mealsHTML += `
         <div class="meal-card">
@@ -324,6 +373,7 @@
             <div class="meal-kcal">${mKcal} kcal</div>
           </div>
           <div class="meal-items">${itemsText}</div>
+          ${saladHTML}
           <div class="meal-macros">
             <span>Protein: <b>${mP}g</b></span>
             <span>Carbs: <b>${mC}g</b></span>
@@ -334,7 +384,7 @@
     });
 
     document.getElementById('out-name').textContent = name + ' — 6-Meal Diet Plan';
-    document.getElementById('out-meta').textContent = `${goalText} • ${dietType.toUpperCase()} • ${weight}kg / ${height}cm`;
+    document.getElementById('out-meta').textContent = `${goalText} • ${dietType === 'veg' ? 'PURE VEG' : 'NON-VEG'} • ${weight}kg / ${height}cm`;
     document.getElementById('tot-kcal').textContent = targetKcal;
     document.getElementById('tot-p').textContent = targetP + 'g';
     document.getElementById('tot-c').textContent = targetC + 'g';
@@ -361,51 +411,51 @@
   }
 
   async function shareWhatsAppPDF() {
-    const element = document.getElementById("pdf-content");
-    const rawName = document.getElementById("cName").value || "Client";
-    const fileName = rawName.replace(/\s+/g, "_") + "_FitDiet_Pro.pdf";
+    const element = document.getElementById('pdf-content');
+    const rawName = document.getElementById('cName').value || 'Client';
+    const fileName = rawName.replace(/\s+/g, '_') + '_FitDiet_Pro.pdf';
 
     try {
-      const pdfBase64 = await html2pdf().set(getPdfOptions(fileName)).from(element).outputPdf("datauristring");
-      const base64Data = pdfBase64.split(",")[1];
+      const pdfBase64 = await html2pdf().set(getPdfOptions(fileName)).from(element).outputPdf('datauristring');
+      const base64Data = pdfBase64.split(',')[1];
 
-      // जर हे Android APK (Capacitor) मध्ये उघडलं असेल तर Native Share वापरा
-      if (window.Capacitor && window.Capacitor.isNativePlatform()) {
-        const { Filesystem, Directory } = window.Capacitor.Plugins;
-        const { Share } = window.Capacitor.Plugins;
+      // Capacitor Android APK native share fix (directory string 'CACHE')
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+        const Filesystem = window.Capacitor.Plugins.Filesystem;
+        const Share = window.Capacitor.Plugins.Share;
 
         const savedFile = await Filesystem.writeFile({
           path: fileName,
           data: base64Data,
-          directory: Directory.Cache
+          directory: 'CACHE'
         });
 
         await Share.share({
-          title: "FITDIET PRO Plan",
-          text: "FITDIET PRO 6-Meal Plan for " + rawName + " — Coach Yash Ghatge",
+          title: 'FITDIET PRO Plan',
+          text: 'FITDIET PRO 6-Meal Plan for ' + rawName + ' — Coach Yash Ghatge',
           url: savedFile.uri,
-          dialogTitle: "Share PDF on WhatsApp"
+          dialogTitle: 'Share PDF on WhatsApp'
         });
         return;
       }
 
-      // जर Chrome ब्राउझरमध्ये उघडलं असेल तर Web Share वापरा
-      const pdfBlob = await html2pdf().set(getPdfOptions(fileName)).from(element).outputPdf("blob");
-      const file = new File([pdfBlob], fileName, { type: "application/pdf" });
+      // Browser Web Share fallback
+      const pdfBlob = await html2pdf().set(getPdfOptions(fileName)).from(element).outputPdf('blob');
+      const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: "FITDIET PRO Plan",
-          text: "FITDIET PRO 6-Meal Plan for " + rawName + " — Coach Yash Ghatge"
+          title: 'FITDIET PRO Plan',
+          text: 'FITDIET PRO 6-Meal Plan for ' + rawName + ' — Coach Yash Ghatge'
         });
       } else {
         downloadPDF();
-        alert("PDF डाउनलोड झाली आहे! आता WhatsApp मध्ये जाऊन ती फाईल पाठवा.");
+        alert('PDF download jhali ahe! Ata WhatsApp madhe jaun ti file pathva.');
       }
     } catch (err) {
-      console.log("Share error:", err);
-      alert("Share Error: " + (err.message || err));
+      console.log('Share error:', err);
+      alert('Share Error: ' + (err.message || err));
     }
   }
 
