@@ -361,26 +361,51 @@
   }
 
   async function shareWhatsAppPDF() {
-    const element = document.getElementById('pdf-content');
-    const rawName = document.getElementById('cName').value || 'Client';
-    const fileName = `${rawName.replace(/\s+/g, '_')}_FitDiet_Pro.pdf`;
+    const element = document.getElementById("pdf-content");
+    const rawName = document.getElementById("cName").value || "Client";
+    const fileName = rawName.replace(/\s+/g, "_") + "_FitDiet_Pro.pdf";
 
     try {
-      const pdfBlob = await html2pdf().set(getPdfOptions(fileName)).from(element).outputPdf('blob');
-      const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
+      const pdfBase64 = await html2pdf().set(getPdfOptions(fileName)).from(element).outputPdf("datauristring");
+      const base64Data = pdfBase64.split(",")[1];
+
+      // जर हे Android APK (Capacitor) मध्ये उघडलं असेल तर Native Share वापरा
+      if (window.Capacitor && window.Capacitor.isNativePlatform()) {
+        const { Filesystem, Directory } = window.Capacitor.Plugins;
+        const { Share } = window.Capacitor.Plugins;
+
+        const savedFile = await Filesystem.writeFile({
+          path: fileName,
+          data: base64Data,
+          directory: Directory.Cache
+        });
+
+        await Share.share({
+          title: "FITDIET PRO Plan",
+          text: "FITDIET PRO 6-Meal Plan for " + rawName + " — Coach Yash Ghatge",
+          url: savedFile.uri,
+          dialogTitle: "Share PDF on WhatsApp"
+        });
+        return;
+      }
+
+      // जर Chrome ब्राउझरमध्ये उघडलं असेल तर Web Share वापरा
+      const pdfBlob = await html2pdf().set(getPdfOptions(fileName)).from(element).outputPdf("blob");
+      const file = new File([pdfBlob], fileName, { type: "application/pdf" });
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: 'FITDIET PRO Plan',
-          text: `FITDIET PRO 6-Meal Plan for ${rawName} — Coach Yash Ghatge`
+          title: "FITDIET PRO Plan",
+          text: "FITDIET PRO 6-Meal Plan for " + rawName + " — Coach Yash Ghatge"
         });
       } else {
         downloadPDF();
-        alert('PDF डाउनलोड झाली आहे! आता WhatsApp मध्ये जाऊन ती फाईल पाठवा.');
+        alert("PDF डाउनलोड झाली आहे! आता WhatsApp मध्ये जाऊन ती फाईल पाठवा.");
       }
     } catch (err) {
-      console.log('Share error:', err);
+      console.log("Share error:", err);
+      alert("Share Error: " + (err.message || err));
     }
   }
 
